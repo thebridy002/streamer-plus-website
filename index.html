@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Streamer Plus</title>
-<meta name="description" content="Streamer Plus is a free Fabric mod for Minecraft 26.3, 26.2 and 1.21.11: live streams, chat, gifts, Money Alerts, a donation wheel, watch parties, Spotify lyrics and payment tracking for DonutSMP.">
+<meta name="description" content="Streamer Plus is a free Fabric mod for Minecraft 26.3, 26.2 and 1.21.11: live streams, chat, gifts, Money Alerts, live auctions, watch parties, Spotify lyrics and payment tracking for DonutSMP.">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,7 +334,7 @@ footer a:hover { color: var(--text); }
 /* ---- 2.1: stream-first hero, watch section, skies, what's new */
 .stage { position: relative; width: 100%; max-width: 1100px; box-sizing: border-box; margin: 56px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 120px -40px rgba(139,92,246,.55), 0 20px 60px -30px #000; aspect-ratio: 16 / 9; background: #0b0916 url(img/hero-world.jpg) center / cover; }
 .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,7,15,0) 55%, rgba(9,7,15,.55)); pointer-events: none; }
-.stage .screen { position: absolute; left: 14%; top: 9%; width: 54%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000 url(img/hero-screen.jpg) center / cover; box-shadow: 0 0 0 5px #15121f, 0 0 0 6px rgba(255,255,255,.14), 0 0 70px rgba(139,92,246,.5); transform: perspective(1400px) rotateY(9deg) rotateX(2deg); transform-origin: left center; }
+.stage .screen { position: absolute; left: 14%; top: 9%; width: 54%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000 url(img/hero-screen.jpg?v=bird) center / cover; box-shadow: 0 0 0 5px #15121f, 0 0 0 6px rgba(255,255,255,.14), 0 0 70px rgba(139,92,246,.5); transform: perspective(1400px) rotateY(9deg) rotateX(2deg); transform-origin: left center; }
 .stage .screen .tag { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; align-items: center; font: 700 11px/1 var(--body); }
 .stage .screen .tag b { background: #e5243b; color: #fff; padding: 4px 7px; border-radius: 6px; letter-spacing: .06em; }
 .stage .screen .tag span { background: rgba(9,7,15,.7); color: #fff; padding: 4px 8px; border-radius: 6px; backdrop-filter: blur(6px); }
@@ -375,6 +375,20 @@ footer a:hover { color: var(--text); }
 .new-grid .card img { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 12px; display: block; }
 .new-grid ul { margin: 8px 0 0; padding-left: 18px; color: var(--dim); }
 @media (max-width: 860px) { .new-grid { grid-template-columns: 1fr; } }
+
+/* live auctions + tutorial (videos) */
+.auction-new { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 36px; align-items: center; margin-top: 28px; }
+.auction-new video, .tutorial video { width: 100%; display: block; border-radius: 18px; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 70px rgba(0,0,0,.55), 0 0 80px rgba(139,92,246,.25); }
+.auction-new video { aspect-ratio: 9 / 16; }
+.auction-new ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; color: var(--muted, #c7c3d6); }
+.auction-new li b { color: var(--text, #fff); }
+.auction-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.auction-shots img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.tutorial { max-width: 1040px; margin: 28px auto 0; }
+.tutorial video { aspect-ratio: 16 / 9; }
+.tutorial .tut-steps { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.tutorial .tut-steps span { font: 600 13px/1 var(--body); padding: 8px 12px; border-radius: 999px; background: var(--panel-2, #1b1727); border: 1px solid var(--line-2, rgba(255,255,255,.12)); }
+@media (max-width: 860px) { .auction-new { grid-template-columns: 1fr; } .auction-new video { max-width: 360px; margin: auto; } }
 </style>
 </head>
 <body>
@@ -387,10 +401,12 @@ footer a:hover { color: var(--text); }
       <a href="#new">What's new</a>
       <a href="#features">Features</a>
       <a href="#money">Money Alerts</a>
-      <a href="#download">Download</a>
+      <a href="#auctions">Auctions</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#download">Discord</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    <a class="btn btn-primary btn-sm" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Join the Discord</a>
   </div>
 </header>
 
@@ -398,26 +414,26 @@ footer a:hover { color: var(--text); }
 <section class="hero" id="top">
   <div class="glow-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="badge-row" href="#new"><b>2.1.0</b><span>Utilities, 24 skies and liquid glass menus →</span></a>
+    <a class="badge-row" href="#auctions"><b>New</b><span>Live auctions, the Hall of Records and the Victory Podium →</span></a>
     <h1>Watch streams and videos <span class="shine">inside Minecraft.</span></h1>
     <p class="lede">Put a Twitch, YouTube or TikTok live stream, or any YouTube video, on a big screen in your world. Follow a farm tutorial while you build it, copy a base design step by step, or keep your favorite streamer on while you grind. No alt-tabbing, no second monitor.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#download">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-        Download free
+      <a class="btn btn-primary" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.4 1 13.4 1.3 17.3A17 17 0 0 0 6.5 20l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.7c.4-4.5-.7-8.5-2.9-12zM8.7 14.9c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+        Join the Discord
       </a>
-      <a class="btn btn-ghost" href="#watch">How watching works</a>
+      <a class="btn btn-ghost" href="#tutorial">How to use it</a>
     </div>
     <div class="meta-row"><span>Free</span><span>Minecraft 26.3 · 26.2 · 1.21.11</span><span>Fabric and Lunar Client</span><span>Never asks for your password</span></div>
 
-    <figure class="stage" aria-label="A video playing on a big screen inside a Minecraft world, with chat beside it">
-      <div class="screen"><div class="tag"><b>▶ PLAYING</b><span>Building a farm, step by step</span></div><div class="ctrl"><i></i></div></div>
+    <figure class="stage" aria-label="DrDonut's live stream on a big screen inside a Minecraft world, with chat beside it">
+      <div class="screen"><div class="tag"><b>● LIVE</b><span>DrDonut on DonutSMP</span></div><div class="ctrl"><i></i></div></div>
       <div class="chat" aria-hidden="true">
         <span class="h">Chat</span>
-        <span><b>You</b>building this right now</span>
-        <span><b>Friend</b>same, watch party?</span>
-        <span><b>Viewer</b>the hopper goes under it</span>
-        <span><b>You</b>got it, thanks!</span>
+        <span><b>Viewer</b>W bird</span>
+        <span><b>Friend</b>Birdcpvp is #1 again</span>
+        <span><b>Viewer</b>LETS GOOO</span>
+        <span><b>You</b>watching on the big screen</span>
       </div>
       <figcaption>Illustration</figcaption>
     </figure>
@@ -473,6 +489,54 @@ footer a:hover { color: var(--text); }
   </div>
 </section>
 
+<!-- ============================================ AUCTIONS (new) -->
+<section id="auctions">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <span class="kicker">New: live auctions</span>
+      <h2>Auctions, live on stream.</h2>
+      <p>Auction anything on DonutSMP while you stream. Every /pay is a live bid, the bidder dances on a stage in your world, and the winner is crowned on the Victory Podium.</p>
+    </div>
+    <div class="auction-new">
+      <video src="video/auction-trailer.mp4" poster="video/auction-trailer.jpg" controls playsinline muted loop preload="metadata" aria-label="Streamer Plus auction trailer"></video>
+      <div>
+        <ul class="reveal-up">
+          <li><b>Hall of Records:</b> a new stage whose back wall shows the last auction with its top 3 bids, your past auctions with each winner's head, the item and the price (Elytras in green from $650M, red under $600M), and your top players.</li>
+          <li><b>Victory Podium:</b> first, second and third with their exact totals, a golden crown, cannons and a 3D reveal of the item they won.</li>
+          <li><b>Three new scenes:</b> Hall of Records, Luxury Yacht and Ocean Hall Aquarium, plus a cleaner nightclub. Light beams never cover the item or the text any more.</li>
+          <li><b>Random dances:</b> bidders and winners get community dances at random, and most winners celebrate with BEST Wyw My Sweetie.</li>
+          <li><b>Compact HUD:</b> the item, a smooth countdown ring and the top 3 bidders, with short amounts like $25M.</li>
+          <li><b>Easier to read:</b> the text above the stage is solid with a dark panel, so it reads over any scenery.</li>
+          <li><b>Calmer sound:</b> no more looping wind or city hiss, and coin sounds never repeat after a win.</li>
+        </ul>
+        <div class="auction-shots reveal-up">
+          <img src="img/auction-hall.jpg" width="540" height="960" loading="lazy" alt="Birdcpvp dancing in the Hall of Records, the past auctions on the wall behind">
+          <img src="img/auction-bids.jpg" width="540" height="960" loading="lazy" alt="A live bid: the bidder on stage with the amount, the HUD showing the top 3">
+          <img src="img/auction-winner.jpg" width="540" height="960" loading="lazy" alt="The winner on the Victory Podium with a crown">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ TUTORIAL -->
+<section id="tutorial" class="alt">
+  <div class="wrap">
+    <div class="head center reveal-up">
+      <span class="kicker">Tutorial</span>
+      <h2>How to use Streamer Plus.</h2>
+      <p>Open the menu, start your first auction and make it yours, in under a minute.</p>
+    </div>
+    <div class="tutorial reveal-up">
+      <video src="video/tutorial.mp4" poster="video/tutorial.jpg" controls playsinline preload="metadata" aria-label="Tutorial: how to use Streamer Plus"></video>
+      <div class="tut-steps"><span>1 · Press End</span><span>2 · Economy › Auctions › Create</span><span>3 · Start auction</span><span>4 · Place the stage</span><span>5 · Pick the dances</span><span>6 · Players /pay you</span><span>7 · The winner's podium</span><span>8 · Themes</span><span>9 · Connect your stream</span></div>
+      <p class="note" style="text-align:center;margin-top:14px">Questions? Ask in the <a href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Discord</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+
 <!-- ============================================ NEW IN 2.1 -->
 <section id="new" class="alt">
   <div class="wrap">
@@ -481,16 +545,16 @@ footer a:hover { color: var(--text); }
       <h2>A new home for Minecraft.</h2>
       <p>Streamer Plus now replaces Minecraft's title screen with Horizon: an illustrated landscape, a big clock with the date, a greeting with your face, liquid-glass buttons that open Minecraft's own screens, and your own skin in 3D. It works without loading a world, on 26.3, 26.2 and 1.21.11. Real screenshots from the game.</p>
     </div>
-    <figure class="horizon-hero reveal-up"><img src="img/horizon-twilight.jpg" width="1600" height="900" loading="lazy" alt="The Horizon main menu: a snowy mountain landscape at blue hour, a large clock and date at the top, glass buttons on the left and the player's skin in 3D on the right"><figcaption><b>Alpine Twilight.</b> Singleplayer, Multiplayer, Realms, Options and Quit open the real Minecraft screens; Appearance, Accessibility and Mods are one click away.</figcaption></figure>
+    <figure class="horizon-hero reveal-up"><img src="img/horizon-twilight.jpg?v=bird" width="1600" height="900" loading="lazy" alt="The Horizon main menu: a snowy mountain landscape at blue hour, a large clock and date at the top, glass buttons on the left and the player's skin in 3D on the right"><figcaption><b>Alpine Twilight.</b> Singleplayer, Multiplayer, Realms, Options and Quit open the real Minecraft screens; Appearance, Accessibility and Mods are one click away.</figcaption></figure>
     <div class="sky-grid reveal-up">
-      <figure><img src="img/horizon-aurora.jpg" width="800" height="450" loading="lazy" alt="Northern Lights: green aurora over snowy peaks"><figcaption>Northern Lights</figcaption></figure>
-      <figure><img src="img/horizon-cherry.jpg" width="800" height="450" loading="lazy" alt="Cherry Blossom: pink trees beside a lake"><figcaption>Cherry Blossom</figcaption></figure>
-      <figure><img src="img/horizon-ocean.jpg" width="800" height="450" loading="lazy" alt="Ocean Horizon: open water with small islands"><figcaption>Ocean Horizon</figcaption></figure>
-      <figure><img src="img/horizon-midnight.jpg" width="800" height="450" loading="lazy" alt="Midnight Galaxy: a starry violet sky"><figcaption>Midnight Galaxy</figcaption></figure>
-      <figure><img src="img/horizon-autumn.jpg" width="800" height="450" loading="lazy" alt="Autumn Valley: amber trees beside a river"><figcaption>Autumn Valley</figcaption></figure>
-      <figure><img src="img/horizon-meadow.jpg" width="800" height="450" loading="lazy" alt="Summer Meadow: blue sky and green hills"><figcaption>Summer Meadow</figcaption></figure>
-      <figure><img src="img/horizon-nether.jpg" width="800" height="450" loading="lazy" alt="Nether Ember: basalt cliffs and glowing lava"><figcaption>Nether Ember</figcaption></figure>
-      <figure><img src="img/horizon-end.jpg" width="800" height="450" loading="lazy" alt="End Dimension: floating islands in a violet void"><figcaption>End Dimension</figcaption></figure>
+      <figure><img src="img/horizon-aurora.jpg?v=bird" width="800" height="450" loading="lazy" alt="Northern Lights: green aurora over snowy peaks"><figcaption>Northern Lights</figcaption></figure>
+      <figure><img src="img/horizon-cherry.jpg?v=bird" width="800" height="450" loading="lazy" alt="Cherry Blossom: pink trees beside a lake"><figcaption>Cherry Blossom</figcaption></figure>
+      <figure><img src="img/horizon-ocean.jpg?v=bird" width="800" height="450" loading="lazy" alt="Ocean Horizon: open water with small islands"><figcaption>Ocean Horizon</figcaption></figure>
+      <figure><img src="img/horizon-midnight.jpg?v=bird" width="800" height="450" loading="lazy" alt="Midnight Galaxy: a starry violet sky"><figcaption>Midnight Galaxy</figcaption></figure>
+      <figure><img src="img/horizon-autumn.jpg?v=bird" width="800" height="450" loading="lazy" alt="Autumn Valley: amber trees beside a river"><figcaption>Autumn Valley</figcaption></figure>
+      <figure><img src="img/horizon-meadow.jpg?v=bird" width="800" height="450" loading="lazy" alt="Summer Meadow: blue sky and green hills"><figcaption>Summer Meadow</figcaption></figure>
+      <figure><img src="img/horizon-nether.jpg?v=bird" width="800" height="450" loading="lazy" alt="Nether Ember: basalt cliffs and glowing lava"><figcaption>Nether Ember</figcaption></figure>
+      <figure><img src="img/horizon-end.jpg?v=bird" width="800" height="450" loading="lazy" alt="End Dimension: floating islands in a violet void"><figcaption>End Dimension</figcaption></figure>
     </div>
     <div class="new-grid">
       <div class="card reveal-up">
@@ -511,7 +575,7 @@ footer a:hover { color: var(--text); }
           <li>12 or 24-hour clock; show or hide the clock, date and greeting; reduce motion</li>
           <li>Prefer the old title screen? Turn off Custom Minecraft main menu in Settings &gt; Appearance</li>
         </ul>
-        <img src="img/horizon-customize.jpg" width="1200" height="675" loading="lazy" alt="The Customize menu: a gallery of the 15 landscapes with scene, character and clock settings">
+        <img src="img/horizon-customize.jpg?v=bird" width="1200" height="675" loading="lazy" alt="The Customize menu: a gallery of the 15 landscapes with scene, character and clock settings">
       </div>
     </div>
     <div class="head reveal-up" style="margin-top:56px">
@@ -520,14 +584,14 @@ footer a:hover { color: var(--text); }
       <p>Five workspaces across the top (Home, Creator, Economy, Customize, Settings), a sidebar for each, 8 new color palettes and pages rebuilt from scratch. Real screenshots from the game.</p>
     </div>
     <div class="studio-grid reveal-up">
-      <figure><img src="img/studio-dashboard.jpg" width="1200" height="751" loading="lazy" alt="The Overview page: a 3D bust of the player, colored stats, wallet balance chart and net worth, profit and volume cards"><figcaption><b>Overview</b>Your 3D character from the shoulders up, kills, deaths and K/D as colored stats, your wallet chart and the numbers that matter.</figcaption></figure>
-      <figure><img src="img/studio-stream.jpg" width="1200" height="751" loading="lazy" alt="The Watch page: video player, Open media with Live and Video tabs, Display and Playback panels"><figcaption><b>Watch</b>Twitch, YouTube and TikTok in one player. On your screen, or on a screen in the world, which the menu now shows as "Playing in the world".</figcaption></figure>
-      <figure><img src="img/studio-streamchat.jpg" width="1200" height="751" loading="lazy" alt="The Chat page: live messages with a platform filter, connections and in-game overlay settings"><figcaption><b>Chat</b>All your platforms in one live chat, filter by platform, with connections and the in-game overlay beside it.</figcaption></figure>
-      <figure><img src="img/studio-spotify.jpg" width="1200" height="751" loading="lazy" alt="The Music page: album cover, progress bar, playback controls, synced lyrics and playback settings"><figcaption><b>Music</b>Big album art, seekable progress, controls and synced lyrics, in your menu's colors.</figcaption></figure>
-      <figure><img src="img/studio-hud.jpg" width="1200" height="751" loading="lazy" alt="HUD studio: a preview of the on-screen chat and the chat appearance settings"><figcaption><b>HUD studio</b>Pick how chat looks on your screen: Glass, Solid, Minimal or Floating, with opacity, platform logos and timestamps. New installs start on Minimal, small and clear.</figcaption></figure>
-      <figure><img src="img/studio-watchparty.jpg" width="1200" height="751" loading="lazy" alt="Watch Party: a shared room with the video, invitation code and participants"><figcaption><b>Watch Party</b>A shared room with your own invitation code: type any code you like, change it any time, reveal or copy it.</figcaption></figure>
-      <figure><img src="img/studio-friends.jpg" width="1200" height="751" loading="lazy" alt="Friends: who is online, with their stats as colored chips"><figcaption><b>Friends (coming soon)</b>Friends is being rebuilt and is marked coming soon in this update.</figcaption></figure>
-      <figure><img src="img/studio-themes.jpg" width="1200" height="751" loading="lazy" alt="Appearance: a gallery of theme previews"><figcaption><b>Appearance</b>8 new Studio palettes (Midnight, Signature, Graphite, Sakura, Ocean, Porcelain, Noir and Champagne), with live mini previews. Noir is the default for new installs. Your old themes are still there.</figcaption></figure>
+      <figure><img src="img/studio-dashboard.jpg?v=bird" width="1200" height="751" loading="lazy" alt="The Overview page: a 3D bust of the player, colored stats, wallet balance chart and net worth, profit and volume cards"><figcaption><b>Overview</b>Your 3D character from the shoulders up, kills, deaths and K/D as colored stats, your wallet chart and the numbers that matter.</figcaption></figure>
+      <figure><img src="img/studio-stream.jpg?v=bird" width="1200" height="751" loading="lazy" alt="The Watch page: video player, Open media with Live and Video tabs, Display and Playback panels"><figcaption><b>Watch</b>Twitch, YouTube and TikTok in one player. On your screen, or on a screen in the world, which the menu now shows as "Playing in the world".</figcaption></figure>
+      <figure><img src="img/studio-streamchat.jpg?v=bird" width="1200" height="751" loading="lazy" alt="The Chat page: live messages with a platform filter, connections and in-game overlay settings"><figcaption><b>Chat</b>All your platforms in one live chat, filter by platform, with connections and the in-game overlay beside it.</figcaption></figure>
+      <figure><img src="img/studio-spotify.jpg?v=bird" width="1200" height="751" loading="lazy" alt="The Music page: album cover, progress bar, playback controls, synced lyrics and playback settings"><figcaption><b>Music</b>Big album art, seekable progress, controls and synced lyrics, in your menu's colors.</figcaption></figure>
+      <figure><img src="img/studio-hud.jpg?v=bird" width="1200" height="751" loading="lazy" alt="HUD studio: a preview of the on-screen chat and the chat appearance settings"><figcaption><b>HUD studio</b>Pick how chat looks on your screen: Glass, Solid, Minimal or Floating, with opacity, platform logos and timestamps. New installs start on Minimal, small and clear.</figcaption></figure>
+      <figure><img src="img/studio-watchparty.jpg?v=bird" width="1200" height="751" loading="lazy" alt="Watch Party: a shared room with the video, invitation code and participants"><figcaption><b>Watch Party</b>A shared room with your own invitation code: type any code you like, change it any time, reveal or copy it.</figcaption></figure>
+      <figure><img src="img/studio-friends.jpg?v=bird" width="1200" height="751" loading="lazy" alt="Friends: who is online, with their stats as colored chips"><figcaption><b>Friends (coming soon)</b>Friends is being rebuilt and is marked coming soon in this update.</figcaption></figure>
+      <figure><img src="img/studio-themes.jpg?v=bird" width="1200" height="751" loading="lazy" alt="Appearance: a gallery of theme previews"><figcaption><b>Appearance</b>8 new Studio palettes (Midnight, Signature, Graphite, Sakura, Ocean, Porcelain, Noir and Champagne), with live mini previews. Noir is the default for new installs. Your old themes are still there.</figcaption></figure>
     </div>
     <div class="head reveal-up" style="margin-top:56px">
       <span class="kicker">Also new in 2.1.0</span>
@@ -591,9 +655,9 @@ footer a:hover { color: var(--text); }
 
       <article class="tile w2 wide-m reveal-up">
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div>
-        <h3>Donation wheel</h3>
-        <p>Pay or donate to join. Hit Start, then Stop, and the wheel picks a winner live on screen.</p>
-        <div class="wheel-shot"><img src="img/wheel.jpg" width="820" height="784" loading="lazy" alt="Donation wheel with player names and heads"></div>
+        <h3>Live auctions</h3>
+        <p>Auction an item on stream: every /pay is a live bid with a dance on stage, and the top three take the Victory Podium.</p>
+        <div class="wheel-shot"><img src="img/auction-podium.jpg" width="820" height="600" loading="lazy" alt="The Victory Podium: Birdcpvp in first place with a crown, the runners-up beside"></div>
       </article>
 
       <article class="tile w3 reveal-up">
@@ -760,7 +824,7 @@ footer a:hover { color: var(--text); }
           <div class="page"><div class="ico">≣</div><div><h4>Transactions</h4><p>A clean list of what you bought and sold, including items.</p></div></div>
           <div class="page"><div class="ico">⌂</div><div><h4>Gambling</h4><p>Wins, losses, win rate and streaks per session, your results over time, a profit graph and a calendar.</p></div></div>
           <div class="page"><div class="ico">☺</div><div><h4>Friends</h4><p>See who's online and when they joined and left. Open /friends once and your friends are imported.</p></div></div>
-          <div class="page"><div class="ico">⚖</div><div><h4>Auctions <span class="soon">Coming soon</span></h4><p>Run auctions with live bids on screen.</p></div></div>
+          <div class="page"><div class="ico">⚖</div><div><h4>Auctions</h4><p>Run auctions with live /pay bids, a stage with dances, the Hall of Records and the Victory Podium.</p></div></div>
         </div>
       </div>
 
@@ -771,7 +835,7 @@ footer a:hover { color: var(--text); }
           <div class="page"><div class="ico">✉</div><div><h4>Chat</h4><p>One streamer's chat, or Twitch, YouTube and TikTok synced, beside the screen, in a corner or floating in the world.</p></div></div>
           <div class="page"><div class="ico">🎁</div><div><h4>Gifts</h4><p>Gifts, subs, follows and viewers on stream, with pop-ups and a follower goal.</p></div></div>
           <div class="page"><div class="ico">∿</div><div><h4>Stream stats</h4><p>Gifts, views and sessions over time, for each streamer you follow.</p></div></div>
-          <div class="page"><div class="ico">◎</div><div><h4>Donation Wheel</h4><p>Payers, bits and gifts join automatically. Start, then Stop, to pick a winner.</p></div></div>
+          <div class="page"><div class="ico">◎</div><div><h4>Hall of Records</h4><p>Your past auctions on the stage wall: winners' heads, prices and your top players.</p></div></div>
           <div class="page"><div class="ico">⧉</div><div><h4>Watch Party</h4><p>Create a party code and friends with the mod watch the same stream with you, in sync.</p></div></div>
         </div>
       </div>
@@ -828,7 +892,7 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="themes reveal-up">
       <div>
-        <div class="theme-view"><img id="themeImg" src="img/studio-theme-midnight.jpg" width="1200" height="751" loading="lazy" alt="Overview in the Midnight theme"></div>
+        <div class="theme-view"><img id="themeImg" src="img/studio-theme-midnight.jpg?v=bird" width="1200" height="751" loading="lazy" alt="Overview in the Midnight theme"></div>
         <p class="theme-cap" id="themeCap" aria-live="polite"><b>Midnight.</b> Blue-charcoal surfaces with a soft lavender accent. The default for new installs.</p>
       </div>
       <div class="swatches" id="swatches" role="group" aria-label="Theme">
@@ -893,7 +957,7 @@ footer a:hover { color: var(--text); }
       <div class="cmd"><code>/payfx on | off</code><span>Turn Money Alerts on or off.</span></div>
       <div class="cmd"><code>/payfx reset</code><span>Start a new session. Your all-time stats stay.</span></div>
     </div>
-    <p class="note" style="margin-top:16px">More keybinds (HUD on/off, edit HUD, timer, wheel, Spotify play, next and lyrics) can be set in Options › Controls under Streamer Plus.</p>
+    <p class="note" style="margin-top:16px">More keybinds (HUD on/off, edit HUD, timer, Spotify play, next and lyrics) can be set in Options › Controls under Streamer Plus.</p>
   </div>
 </section>
 
@@ -901,56 +965,49 @@ footer a:hover { color: var(--text); }
 <section id="download">
   <div class="wrap">
     <div class="head center reveal-up">
-      <span class="kicker">Download</span>
-      <h2>Free. Pick your version.</h2>
-      <p>Streamer Plus 2.1.0 for three Minecraft versions, with the same features in all three.</p>
+      <span class="kicker">Get Streamer Plus</span>
+      <h2>Join the Discord to get it.</h2>
+      <p>Streamer Plus is shared on our Discord: the latest version for Minecraft 26.3, 26.2 and 1.21.11, update news, help and sneak peeks.</p>
+      <div class="cta-row" style="justify-content:center;margin-top:18px">
+        <a class="btn btn-primary" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.4 1 13.4 1.3 17.3A17 17 0 0 0 6.5 20l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.7c.4-4.5-.7-8.5-2.9-12zM8.7 14.9c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+          Join the Discord
+        </a>
+      </div>
     </div>
     <div class="versions">
-      <article class="ver main reveal-up" data-ver="26.3">
-        <div class="top"><span class="pill beta">Beta</span><span class="pill gold">Pre-release</span></div>
+      <article class="ver main reveal-up">
+        <div class="top"><span class="pill beta">Beta</span></div>
         <div class="mc"><small>Minecraft</small>26.3</div>
         <dl>
-          <dt>Status</dt><dd>Beta pre-release. It may still have bugs.</dd>
-          <dt>File</dt><dd><code>streamerplus-2.1.0-mc26.3.jar</code></dd>
-          <dt>Size</dt><dd>220.3 MB</dd>
           <dt>Needs</dt><dd>Fabric Loader 0.15+, Fabric API, Java 25</dd>
           <dt>Works in</dt><dd>Fabric, Modrinth, Lunar Client</dd>
-          <dt>SHA-256</dt><dd class="sha"><code>f986c4afc2a730b570983a65c5d69d17b047941691f5bbc18da3e4692f111b40</code><button class="copy" type="button">Copy</button></dd>
         </dl>
-        <a class="btn btn-primary dl-btn" href="downloads/streamerplus-2.1.0-mc26.3.jar">Download 26.3 beta</a>
-        <p class="dl-note"></p>
+        <a class="btn btn-primary dl-btn" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Get 26.3 on Discord</a>
       </article>
-      <article class="ver reveal-up" data-ver="26.2">
+      <article class="ver reveal-up">
         <div class="top"><span class="pill">Stable</span></div>
         <div class="mc"><small>Minecraft</small>26.2</div>
         <dl>
-          <dt>File</dt><dd><code>streamerplus-2.1.0-mc26.2.jar</code></dd>
-          <dt>Size</dt><dd>220.3 MB</dd>
           <dt>Needs</dt><dd>Fabric Loader 0.15+, Fabric API, Java 25</dd>
           <dt>Works in</dt><dd>Fabric, Modrinth</dd>
-          <dt>SHA-256</dt><dd class="sha"><code>4ad79fb6a64f7eecf41af586726aa76df1b2b2d71c468f5970788b653c9c1e8e</code><button class="copy" type="button">Copy</button></dd>
         </dl>
-        <a class="btn btn-ghost dl-btn" href="downloads/streamerplus-2.1.0-mc26.2.jar">Download for 26.2</a>
-        <p class="dl-note"></p>
+        <a class="btn btn-ghost dl-btn" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Get 26.2 on Discord</a>
       </article>
-      <article class="ver reveal-up" data-ver="1.21.11">
+      <article class="ver reveal-up">
         <div class="top"><span class="pill">Classic</span></div>
         <div class="mc"><small>Minecraft</small>1.21.11</div>
         <dl>
-          <dt>File</dt><dd><code>streamerplus-2.1.0-mc1.21.11.jar</code></dd>
-          <dt>Size</dt><dd>220.3 MB</dd>
           <dt>Needs</dt><dd>Fabric Loader 0.15+, Fabric API, Java 21</dd>
           <dt>Works in</dt><dd>Fabric, Modrinth</dd>
-          <dt>SHA-256</dt><dd class="sha"><code>0549fd61410aa37351a759ef35390314242a05704466bd8cc7211cc76ad2558f</code><button class="copy" type="button">Copy</button></dd>
         </dl>
-        <a class="btn btn-ghost dl-btn" href="downloads/streamerplus-2.1.0-mc1.21.11.jar">Download for 1.21.11</a>
-        <p class="dl-note"></p>
+        <a class="btn btn-ghost dl-btn" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Get 1.21.11 on Discord</a>
       </article>
     </div>
     <div class="req reveal-up">
       <div><b>Fabric API</b>Get the Fabric API build for the same Minecraft version from Modrinth or CurseForge.</div>
       <div><b>Java</b>The Minecraft launcher, Modrinth and Lunar already include the right Java. Nothing extra to install.</div>
-      <div><b>Why 220 MB?</b>The stream player is built in, so you don't need to install anything else.</div>
+      <div><b>Help</b>Stuck? Ask in the Discord, or watch the tutorial above.</div>
     </div>
   </div>
 </section>
@@ -964,7 +1021,7 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="steps">
       <div class="step reveal-up"><h3>Make a Fabric profile</h3><p>In Modrinth, Lunar Client or the Fabric installer, make a Fabric profile for 26.3, 26.2 or 1.21.11.</p></div>
-      <div class="step reveal-up"><h3>Drop in two files</h3><p>Put the Streamer Plus file for your version and Fabric API into that profile's <code>mods</code> folder.</p></div>
+      <div class="step reveal-up"><h3>Get it from the Discord</h3><p>Join the <a href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Discord</a>, grab the Streamer Plus file for your version, and put it with Fabric API into that profile's <code>mods</code> folder.</p></div>
       <div class="step reveal-up"><h3>Press <kbd>End</kbd></h3><p>Launch the game and press End (or type <code>/birdmod</code>). A short setup walks you through linking your stream.</p></div>
     </div>
     <p class="tip reveal-up"><b>Lunar Client:</b> use a Fabric profile on 26.3 and add Fabric API next to Streamer Plus. Close Lunar completely before you replace the file with a new version.</p>
@@ -980,6 +1037,9 @@ footer a:hover { color: var(--text); }
     </div>
     <div class="card log reveal-up">
       <ul>
+        <li><b>Live auctions update:</b> the Hall of Records stage (last auction, past auctions with heads and green/red Elytra prices, top players), the Victory Podium with a crown and a 3D item reveal, Luxury Yacht and Ocean Hall Aquarium scenes, random community dances, a compact HUD with a countdown ring and the top 3, solid readable stage text, and calmer sound.</li>
+        <li><b>Fixes:</b> light beams no longer cover the auctioned item, no glass tube spinning around the dancer, scene signs show their text, characters stand on the floor, and offline-mode servers show players' real skins.</li>
+        <li><b>Simpler Studio:</b> the Effects tab is gone (effects pick themselves), Festive Jig is removed, and the auction menu opens on Create.</li>
         <li><b>Sharp text everywhere:</b> text no longer breaks up or looks faded on the HUD (Who's talking, viewers, balance, chat, alerts) or in the menus. Every letter is drawn on whole screen pixels at its real on-screen size, at any GUI scale or HUD size, and borders and corners stay connected.</li>
         <li><b>Icons:</b> the Utilities, Overlay and Preferences tabs have icons, and Minecraft's buttons (Join Server, Add Server, Edit, Delete, Back, Done and more) are clear liquid glass with an icon where it fits.</li>
         <li><b>Small menu size:</b> Small is now a gentle step down instead of half size, and tabs wrap neatly in narrow windows.</li>
@@ -1043,14 +1103,14 @@ footer a:hover { color: var(--text); }
       <details><summary>Which streams can I watch?</summary><p>Live streams from Twitch, YouTube and TikTok, plus YouTube and TikTok videos. You can watch together with friends in a watch party.</p></details>
       <details><summary>The menu is too big on Auto GUI scale. Can I make it smaller?</summary><p>Yes. In Themes or Utilities, set Menu size and HUD size. Auto picks a comfortable size for your screen whatever Minecraft's GUI scale is.</p></details>
       <details><summary>How do I open it?</summary><p>Press End, or type /birdmod in chat. You can change the key in Options › Controls under Streamer Plus.</p></details>
-      <details><summary>Which version should I download?</summary><p>The one that matches your Minecraft version: 26.3, 26.2 or 1.21.11. Each button gives you the file built for that version only. If you play on Lunar Client, use 26.3. The 26.3 build is a beta, so report any bugs in the Discord.</p></details>
+      <details><summary>Which version should I download?</summary><p>The one that matches your Minecraft version: 26.3, 26.2 or 1.21.11. Each one is built for that version only, and they're all on the Discord. If you play on Lunar Client, use 26.3. The 26.3 build is a beta, so report any bugs in the Discord.</p></details>
       <details><summary>Does it work with Lunar Client?</summary><p>Yes, on 26.3. Make a Fabric profile in Lunar, add Fabric API next to Streamer Plus, and you're set. Close Lunar before you swap in a new version.</p></details>
       <details><summary>Which servers does Money Alerts work on?</summary><p>It's made for DonutSMP and understands its payment and tax messages. Other servers work too if they announce payments the same way, like "Name paid you $1M".</p></details>
       <details><summary>Does it work on Mac?</summary><p>Streams, chat, Money Alerts and everything else work on Windows and macOS. The Spotify page uses Windows' media controls, so it's Windows only for now.</p></details>
       <details><summary>What do "online features" do?</summary><p>They show badges next to other Streamer Plus users and let watch parties sync through a public relay. You can switch them off in Settings and everything else keeps working.</p></details>
       <details><summary>Where are my settings and stats saved?</summary><p>On your computer, in the <code>config/birdmod</code> folder of your Minecraft profile. Copy that folder to keep your stats when you move to a new profile.</p></details>
       <details><summary>Why is the download so big?</summary><p>The video player that shows your stream is built into the mod, so you don't have to install anything else.</p></details>
-      <details><summary>How do I check my download?</summary><p>Each download lists its SHA-256. On Windows, run <code>Get-FileHash</code> on the file in PowerShell and make sure the result matches.</p></details>
+      <details><summary>Where do I get it?</summary><p>On our <a href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Discord</a>. Join, pick the file for your Minecraft version, and only download Streamer Plus from there.</p></details>
     </div>
   </div>
 </section>
@@ -1060,10 +1120,10 @@ footer a:hover { color: var(--text); }
     <div class="box reveal-up">
       <img src="img/icon.png" width="72" height="72" alt="">
       <h2>Your next stream deserves this.</h2>
-      <p>Free to download and set up in a minute. Join the Discord for updates, help and sneak peeks.</p>
+      <p>Free and set up in a minute. Join the Discord to get it, plus updates, help and sneak peeks.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#download">Download Streamer Plus</a>
-        <a class="btn btn-ghost" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="#tutorial">Watch the tutorial</a>
+        <a class="btn btn-primary" href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.4 1 13.4 1.3 17.3A17 17 0 0 0 6.5 20l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17 17 0 0 0 5.2-2.7c.4-4.5-.7-8.5-3.1-12zM8.5 14.9c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
           Join the Discord
         </a>
@@ -1076,7 +1136,7 @@ footer a:hover { color: var(--text); }
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" width="34" height="34" alt="">Streamer Plus</a>
-    <nav aria-label="Footer"><a href="#watch">Watch</a><a href="#new">What's new</a><a href="#features">Features</a><a href="#everything">Everything</a><a href="#download">Download</a><a href="#faq">FAQ</a><a href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Discord</a></nav>
+    <nav aria-label="Footer"><a href="#watch">Watch</a><a href="#new">What's new</a><a href="#features">Features</a><a href="#everything">Everything</a><a href="#auctions">Auctions</a><a href="#tutorial">Tutorial</a><a href="#faq">FAQ</a><a href="https://discord.gg/FCxrtehcb6" target="_blank" rel="noopener">Discord</a></nav>
     <span>© 2026 Streamer Plus. Not affiliated with Mojang, Microsoft, DonutSMP, Twitch, YouTube, TikTok, Spotify, Fabric, Lunar Client or Modrinth. Logos belong to their owners.</span>
   </div>
 </footer>
@@ -1156,7 +1216,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(pr
 // -------- theme switcher (real screenshots)
 const themeImg = document.getElementById("themeImg"), themeCap = document.getElementById("themeCap");
 let preloaded = false;
-function preloadThemes() { if (preloaded) return; preloaded = true; document.querySelectorAll("#swatches [data-t]").forEach(b => { const i = new Image(); i.src = `img/studio-theme-${b.dataset.t}.jpg`; }); }
+function preloadThemes() { if (preloaded) return; preloaded = true; document.querySelectorAll("#swatches [data-t]").forEach(b => { const i = new Image(); i.src = `img/studio-theme-${b.dataset.t}.jpg?v=bird`; }); }
 document.getElementById("themes").addEventListener("pointerenter", preloadThemes, { once: true });
 document.getElementById("swatches").addEventListener("click", e => {
   const b = e.target.closest("[data-t]"); if (!b) return;
@@ -1164,7 +1224,7 @@ document.getElementById("swatches").addEventListener("click", e => {
   document.querySelectorAll("#swatches .sw").forEach(s => s.setAttribute("aria-pressed", s === b ? "true" : "false"));
   const name = b.textContent.trim(), full = b.dataset.t.startsWith("dash") || b.dataset.t === "dashboard" ? name + " Dashboard" : name;
   themeImg.style.opacity = .25;
-  const next = new Image(); next.src = `img/studio-theme-${b.dataset.t}.jpg`;
+  const next = new Image(); next.src = `img/studio-theme-${b.dataset.t}.jpg?v=bird`;
   const swap = () => { themeImg.src = next.src; themeImg.alt = `Overview in the ${full} theme`; themeImg.style.opacity = 1; };
   next.complete ? setTimeout(swap, 120) : (next.onload = next.onerror = swap);
   themeCap.innerHTML = `<b>${full}.</b> ${b.dataset.d}`;
